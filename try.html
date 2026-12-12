@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grad-CAM Visualization</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        img {
+            width: 384px;
+            max-width: 100%;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Grad-CAM Visualization</h2>
+
+        <img
+            id="gradcam"
+            src="http://localhost:8000/image/"
+            alt="GradCAM Visualization"
+        >
+
+        <br>
+
+        <button onclick="reloadImage()">
+            Reload Image
+        </button>
+    </div>
+
+    <script>
+        function reloadImage() {
+            const image = document.getElementById("gradcam");
+
+            // Refresh image without browser cache
+            image.src =
+                "http://localhost:8000/image/?t=" + Date.now();
+        }
+    </script>
+
+</body>
+</html>
